@@ -1,0 +1,24 @@
+langchain>=0.1.0
+langchain-community>=0.0.10
+langchain-core>=0.1.0
+langchain-groq
+qdrant-client
+sentence-transformers
+rank_bm25
+# Core
+pydantic>=2.0
+pyyaml
+python-dotenv
+# Processing
+unstructured[all-docs]
+pdf2image
+pypdf
+pdfminer.six==20221105
+# Evaluation
+ragas
+datasets
+# Optimization
+ninja
+# Web/App (optional but good for future)
+fastapi
+uvicorn
