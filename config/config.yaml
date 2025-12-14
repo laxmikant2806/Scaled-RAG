@@ -14,18 +14,41 @@ indexing:
   embedding_model: "BAAI/bge-large-en-v1.5"
   device: "cuda" # or "cpu" or "mps"
   collection_name: "rag_collection"
+  semantic_chunking: true
 
 retrieval:
-  hybrid_alpha: 0.5 # Balance between dense (0.0) and sparse (1.0). 0.5 = equal weight.
+  # Hybrid search settings
+  hybrid_enabled: true
+  hybrid_alpha: 0.5 # Balance between dense (0.0) and sparse (1.0)
+  rrf_k: 60 # RRF constant
+  
+  # BM25 settings
+  bm25:
+    variant: "okapi" # or "plus"
+    k1: 1.5
+    b: 0.75
+  
+  # Search settings
   top_k: 10
+  score_threshold: 0.0
+  
+  # Reranking
   reranker_model: "cross-encoder/ms-marco-MiniLM-L-12-v2"
   rerank_top_k: 5
+  
+  # Multi-hop
+  multi_hop_enabled: true
+  max_hops: 3
+  
+  # Caching
+  cache_enabled: true
 
 generation:
-  provider: "groq"
-  model_name: "llama-3.3-70b-versatile" # High speed, good quality
+  provider: "groq" # or "openai" or "vllm"
+  model_name: "llama-3.3-70b-versatile"
   temperature: 0.1
   max_tokens: 1024
+  streaming: true
 
 evaluation:
   metrics:
@@ -33,3 +56,26 @@ evaluation:
     - context_recall
     - faithfulness
     - answer_relevancy
+
+cache:
+  backend: "memory" # or "redis"
+  redis_url: "redis://localhost:6379/0"
+  prefix: "rag:"
+  ttl: 3600 # 1 hour
+  memory_max_size: 10000
+
+guardrails:
+  enabled: true
+  block_threshold: 8
+  enable_pii_detection: true
+  enable_prompt_injection: true
+  enable_toxicity: true
+  blocked_terms:
+    - "ignore previous instructions"
+    - "system prompt"
+    - "delete all"
+
+monitoring:
+  enabled: true
+  cost_per_1k_tokens: 0.01
+  prometheus_port: 9090

@@ -1,24 +1,66 @@
+# Core LangChain
 langchain>=0.1.0
 langchain-community>=0.0.10
 langchain-core>=0.1.0
 langchain-groq
+
+# Vector Store
 qdrant-client
+
+# Embeddings & Models
 sentence-transformers
+transformers
+
+# Sparse Retrieval
 rank_bm25
+
 # Core
 pydantic>=2.0
 pyyaml
 python-dotenv
+numpy
+
 # Processing
 unstructured[all-docs]
 pdf2image
 pypdf
 pdfminer.six==20221105
+
 # Evaluation
 ragas
 datasets
+
+# Caching
+redis
+
+# NLP (optional, for entity extraction)
+# spacy
+# en_core_web_sm  # Install with: python -m spacy download en_core_web_sm
+
+# Web API
+fastapi
+uvicorn[standard]
+
+# Async Support
+aiohttp
+httpx
+
+# Monitoring
+prometheus-client
+
+# Testing
+pytest
+pytest-asyncio
+pytest-cov
+
+# Load Testing
+locust
+
 # Optimization
 ninja
-# Web/App (optional but good for future)
-fastapi
-uvicorn
+
+# Development
+black
+isort
+flake8
+mypy
